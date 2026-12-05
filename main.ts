@@ -55,6 +55,9 @@ function main(): void {
   if (LINE.includes("\n") || LINE.includes("\r")) {
     throw new Error("entry fails the gate: must be a single line");
   }
+  if (LINE !== LINE.trim()) {
+    throw new Error("entry fails the gate: no leading or trailing whitespace");
+  }
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
